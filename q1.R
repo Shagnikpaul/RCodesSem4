@@ -1,0 +1,7 @@
+training <- factor(rep(c("Online", "In-Person"), each = 4))
+experience <- factor(rep(c("Low", "Low", "High", "High"), times = 2))
+department <- factor(rep(c("HR", "IT"), times = 4))
+performance <- c(65, 70, 80, 85, 72, 78, 88, 90)
+data <- data.frame(training, experience, department, performance)
+anova_result <- aov(performance ~ training * experience * department, data = data)
+summary(anova_result)
